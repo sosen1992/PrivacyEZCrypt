@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy & Terms of Service — EZCrypt</title>
+  <title>Privacy Policy &amp; Terms of Service — EZCrypt</title>
   <style>
     :root { --bg:#0b1220; --card:#131c2e; --text:#e6ecf5; --muted:#9aa7c0; --accent:#7c6cff; }
     * { box-sizing: border-box; }
@@ -31,69 +31,80 @@
 <body>
   <header>
     <h1>Privacy Policy &amp; Terms of Service</h1>
-    <p>EZCrypt ("the App") — Last updated: 6 November 2026</p>
+    <p>EZCrypt ("the App") — Last updated: 30 December 2026</p>
   </header>
   <main>
     <div class="card">
       <p>This document contains both the Privacy Policy and Terms of Service for <strong>EZCrypt</strong> ("we", "us", or "our"), an
-        offline-first, end-to-end encrypted messaging and encryption tool on Android, iOS, or other supported
+        end-to-end encrypted (E2EE) private chat and offline encryption tool for Android and other supported
         platforms. By downloading, installing, or using the App, you agree to the practices and terms described below.</p>
       <p class="muted">Developer / Publisher: SO SEN</p>
     </div>
 
     <div class="card">
-      <h2>1. Information We Do Not Collect</h2>
-      <p>EZCrypt is architected around absolute local privacy. Messages, notes, contacts, and cryptographic keys remain exclusively on your device:</p>
+      <h2>1. End-to-End Encryption &amp; Relay Architecture</h2>
+      <p>EZCrypt is designed around zero-knowledge, client-side privacy. All plain text messages, voice notes, photos, videos, and cryptographic keys are encrypted locally on your device before transmission or storage:</p>
       <ul>
-        <li><strong>Message and note content is not stored or read by us.</strong> All plain text is encrypted locally using AES-256-GCM and ECC P-256 hybrid cryptography before transmission or storage.</li>
-        <li>Your private encryption keys never leave your device and are never backed up to our servers.</li>
-        <li>Contact records, public keys, and cryptographic pairings are stored locally in secure on-device storage.</li>
-        <li>We do not require account registration, telephone numbers, or email sign-ins.</li>
+        <li><strong>Message and media content cannot be read by us.</strong> All chat payloads are end-to-end encrypted using <strong>ECC P-256 + AES-256-GCM</strong> hybrid cryptography.</li>
+        <li><strong>Relay Server (Cloudflare):</strong> To deliver real-time E2EE chat messages and encrypted media between paired devices, encrypted payloads pass temporarily through Cloudflare Workers, Durable Objects, and R2 storage. Our relay servers never receive your private keys or unencrypted content.</li>
+        <li><strong>Private keys stay on your device.</strong> Contact records, public keys, and QR pairings are stored locally on your device. We do not require account registration, phone numbers, or email sign-ins.</li>
+        <li><strong>View-Only Media &amp; Screen Protection:</strong> Shared photos and videos are displayed in-app as view-only without saving to your public gallery, and screenshot/screen-recording protection (<code>FLAG_SECURE</code>) is enabled inside the App.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>2. Advertising &amp; Third-Party SDKs (Google AdMob)</h2>
-      <p><strong>EZCrypt is monetized by displaying advertisements served by Google AdMob</strong> to help keep the utility free to use. AdMob and its bidding mediation partners may automatically collect and process certain non-personal device diagnostics, including:</p>
+      <h2>2. Permissions We Request</h2>
+      <p>EZCrypt only requests device permissions necessary for its core features:</p>
       <ul>
-        <li>Mobile <strong>Advertising ID</strong> (Google GAID or iOS IDFA).</li>
-        <li>Device identifiers, operating system build, and application version.</li>
-        <li>IP address, general network metrics, and approximate geolocation.</li>
-        <li>Ad interaction and performance telemetry for frequency management and fraud prevention.</li>
+        <li><strong>Camera:</strong> Used to scan QR codes for device pairing in <em>Key Ring</em> and to capture photos/videos for encrypted chat.</li>
+        <li><strong>Microphone:</strong> Used to record encrypted voice notes.</li>
+        <li><strong>Notifications:</strong> Used to alert you when new encrypted messages arrive (can be muted anytime in App settings).</li>
       </ul>
-      <p>This information is processed directly by Google under the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+    </div>
+
+    <div class="card">
+      <h2>3. Advertising, Push Notifications &amp; Third-Party SDKs</h2>
+      <p><strong>EZCrypt is supported by advertisements</strong> served by <strong>Google AdMob</strong> (with mediation partners including <strong>Meta Audience Network</strong>) to help keep the App free to use. In addition, <strong>Firebase Cloud Messaging (FCM)</strong> is used strictly to deliver push notifications for incoming messages.</p>
+      <p>These third-party SDKs may automatically collect and process certain device and diagnostic data, including:</p>
+      <ul>
+        <li>Mobile <strong>Advertising ID</strong> (Google GAID) and FCM push notification tokens.</li>
+        <li>Device identifiers, operating system version, and App version.</li>
+        <li>IP address and <strong>approximate location</strong> (inferred from IP address).</li>
+        <li><strong>App interactions</strong> and <strong>diagnostics</strong> telemetry for ad delivery, analytics, and fraud prevention.</li>
+      </ul>
+      <p>All data transmitted by the App and these SDKs is encrypted in transit using TLS/HTTPS. Third-party data processing is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>, <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta Privacy Policy</a>, and <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare Privacy Policy</a>.</p>
       <h3>Consent &amp; User Messaging Platform (UMP)</h3>
-      <p>Where required by applicable regulations (such as in the European Economic Area and the United Kingdom), we implement Google's User Messaging Platform (UMP) to gather explicit user consent before serving ads. You can manage or revoke personalized advertising preferences at any time through your device settings.</p>
+      <p>Where required by applicable regulations (such as in the European Economic Area and the United Kingdom), we use Google's User Messaging Platform (UMP) to obtain user consent before serving personalized ads. You can manage or reset your advertising preferences at any time in your device settings.</p>
     </div>
 
     <div class="card">
-      <h2>3. Terms of Service</h2>
+      <h2>4. Data Retention &amp; Deletion</h2>
+      <p>Encrypted chat history, voice notes, and keys are stored locally on your device until you clear them using the in-app <strong>Delete Chat</strong> feature, configure <strong>Auto-Delete</strong>, remove contacts from your <strong>Key Ring</strong>, or uninstall the App. Encrypted messages routed through the Cloudflare relay are stored only temporarily for delivery. Because EZCrypt has no user accounts, no separate account-deletion request is required.</p>
+    </div>
+
+    <div class="card">
+      <h2>5. Terms of Service</h2>
       <p>By using EZCrypt, you expressly understand and agree to the following conditions:</p>
       <ul>
-        <li><strong>User Cryptographic Responsibility:</strong> EZCrypt is an offline, client-side encryption utility. Because we do not possess master keys or escrow recovery mechanisms, you are solely responsible for maintaining backups of your private keys and passwords. If you lose your private key or forget your decryption credentials, your encrypted data cannot be recovered by us.</li>
-        <li><strong>Lawful Use Only:</strong> You agree to use EZCrypt strictly for lawful communications and data protection purposes. You must not use the application to facilitate illegal operations, distribute harmful software, or evade valid legal obligations.</li>
-        <li><strong>Advertising Consent:</strong> EZCrypt is provided free of charge supported by advertising. Using the application constitutes consent to the delivery of third-party advertisements via Google AdMob and certified networks.</li>
+        <li><strong>User Cryptographic Responsibility:</strong> Because we do not hold master keys or escrow recovery backups, you are solely responsible for safeguarding your private keys and passphrases. If you lose your key or forget your passphrase, your encrypted data cannot be recovered by us.</li>
+        <li><strong>Lawful Use Only:</strong> You agree to use EZCrypt strictly for lawful communications and data protection purposes. You must not use the App to facilitate illegal activities, distribute harmful software, or evade valid legal obligations.</li>
+        <li><strong>Advertising &amp; Service Consent:</strong> EZCrypt is provided free of charge supported by advertising. Using the App constitutes consent to the delivery of third-party advertisements via Google AdMob and mediation partners.</li>
         <li><strong>Intellectual Property:</strong> All software architecture, interface designs, cryptographic integration logic, and branding belong exclusively to SO SEN. Reverse engineering, decompiling, or distributing unauthorized clones of the application package is prohibited.</li>
       </ul>
     </div>
 
     <div class="card">
-      <h2>4. Data Retention &amp; Security</h2>
-      <p>Encrypted messages, notes, and local keys reside on your device until manually deleted or cleared via device application cache. Communications with third-party advertising SDKs are secured using industry-standard TLS/HTTPS encryption protocols. While we implement rigorous client-side cryptographic standards, no computing environment is unconditionally immune to device-level compromise.</p>
+      <h2>6. Children's Privacy</h2>
+      <p>The App is not directed to children under 13 (or the minimum legal age in your territory). We do not knowingly collect personally identifiable data from children.</p>
     </div>
 
     <div class="card">
-      <h2>5. Children's Privacy</h2>
-      <p>The App is not directed to children under 13 (or the minimum legal age in your territory). We do not knowingly collect personal identifiable data from children.</p>
+      <h2>7. Changes to Policy &amp; Terms</h2>
+      <p>We may update this documentation periodically to reflect new features or policy requirements. Continued use of EZCrypt following any modifications signifies your acceptance of the updated terms.</p>
     </div>
 
     <div class="card">
-      <h2>6. Changes to Policy &amp; Terms</h2>
-      <p>We may update this documentation periodically. Continued use of EZCrypt following any modifications signifies your acceptance of the updated terms.</p>
-    </div>
-
-    <div class="card">
-      <h2>7. Contact Information</h2>
+      <h2>8. Contact Information</h2>
       <p>If you have questions, inquiries, or support requests regarding this Privacy Policy or the Terms of Service, please reach out to:</p>
       <p><strong>Developer:</strong> SO SEN<br />
          <strong>App:</strong> EZCrypt (com.sosen.ezcrypt)<br />
